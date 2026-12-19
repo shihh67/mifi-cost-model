@@ -16,9 +16,9 @@
 .product-empty h2{margin-bottom:8px}
 .product-empty p{margin:0}
 .product-empty p:empty{display:none}
-.off-amount{margin-top:12px}
-.off-amount .note{margin-top:5px}
-.off-amount input:disabled{background:#edf2f7}
+.ad-amount{margin-top:12px}
+.ad-amount .note{margin-top:5px}
+.ad-amount input:disabled{background:#edf2f7}
 .product-danger{color:#a42132}
 button.product-danger:hover{background:#fff1f2}
 button.product-danger.primary{background:#b42332;border-color:#b42332;box-shadow:none}
@@ -76,19 +76,23 @@ input[type=range].unset::-moz-range-thumb{background:white;box-shadow:0 0 0 1px 
   <p id="emptyProductsHint" class="muted">点击「新建产品」开始成本分析，或导入之前导出的 CSV。</p>
   <p id="emptyProductsStatus" class="status" role="status"></p>
 </section>
-<div id="productPanel" role="tabpanel" hidden><main><aside><section class="panel"><h2><span class="section-num">01</span>经营参数</h2><div id="quantity"></div><label for="mode">产品销售模式</label><select id="mode"><option value="">请选择销售模式</option><option value="prepaid">一次性预充</option><option value="monthly">按月赠送</option><option value="mixed">一次性预充 + 按月赠送</option></select><h3>硬件及渠道成本</h3><div id="hardware"></div><p class="note">站内与站外广告均按原始销售额计算，费率独立设置。</p><h3>激活与预充</h3><div id="activation"></div><div id="prepaid"></div><div id="monthly"><h3>按月赠送流量</h3><div id="monthlyFields"></div><p class="note">履约率指已激活设备的实际付费采购流量 / 承诺赠送流量；按发放结算时，使用付费发放量，而非实际消耗量。</p></div><div class="report-name"><label for="reportProduct">报表产品名称（选填）</label><input id="reportProduct" type="text" maxlength="80" placeholder="例如 TD20 / T8"></div><div class="actions"><button id="reset">恢复默认</button><button id="export" class="primary" disabled>导出 CSV</button><button id="exportPdf" class="primary" type="button" disabled>导出 PDF 报表</button></div><p id="status" class="status" aria-live="polite">当前产品的参数自动保存在本浏览器。旧版站外固定金额不自动转换，请重新设置费率。</p></section></aside>
+<div id="productPanel" role="tabpanel" hidden><main><aside><section class="panel"><h2><span class="section-num">01</span>经营参数</h2><div id="quantity"></div><label for="mode">产品销售模式</label><select id="mode"><option value="">请选择销售模式</option><option value="prepaid">一次性预充</option><option value="monthly">按月赠送</option><option value="mixed">一次性预充 + 按月赠送</option></select><h3>硬件及渠道成本</h3><div id="hardware"></div><p class="note">硬件平均售价为扣除站内促销折扣后的每台成交额。两类广告的相对费率均以折后营业额（退款前）为基数。</p><h3>激活与预充</h3><div id="activation"></div><div id="prepaid"></div><div id="monthly"><h3>按月赠送流量</h3><div id="monthlyFields"></div><p class="note">履约率指已激活设备的实际付费采购流量 / 承诺赠送流量；按发放结算时，使用付费发放量，而非实际消耗量。</p></div><div class="report-name"><label for="reportProduct">报表产品名称（选填）</label><input id="reportProduct" type="text" maxlength="80" placeholder="例如 TD20 / T8"></div><div class="actions"><button id="reset">恢复默认</button><button id="export" class="primary" disabled>导出 CSV</button><button id="exportPdf" class="primary" type="button" disabled>导出 PDF 报表</button></div><p id="status" class="status" aria-live="polite">当前产品的参数自动保存在本浏览器。旧版站外固定金额不自动转换，请重新设置费率。</p></section></aside>
 <section id="emptyResults" class="panel" aria-live="polite">
   <h2>经营结果总览</h2>
   <p id="missingParameters" class="muted">请选择产品销售模式。</p>
 </section>
-<article id="productResults" hidden><section class="panel"><h2><span class="section-num">02</span>经营结果总览</h2><div class="metrics" id="metrics" aria-live="polite"></div><p class="note">单台以原始销售数量为基数；毛利率以扣除退款后的硬件净收入为分母。</p></section><section class="panel"><h2><span class="section-num">03</span>单台成本结构</h2><div id="bar" class="bar" role="img" aria-label="成本结构"></div><div id="legend" class="legend"></div></section><section class="panel" id="monthlySummary"><h2><span class="section-num">04</span>月赠流量履约</h2><div id="fulfillment" class="subgrid"></div></section><section class="panel"><h2><span class="section-num">05</span>整批设备损益表</h2><div class="scroll"><table><thead><tr><th>项目</th><th>单台 USD</th><th>整批 USD</th></tr></thead><tbody id="pnl"></tbody></table></div></section><section class="panel"><h2><span class="section-num">06</span>经营安全边际</h2><div id="targets" class="subgrid"></div></section><section class="panel" id="sensitivity"><h2><span class="section-num">07</span>履约率敏感性分析</h2><p class="muted">其他参数保持不变，观察履约率变化对单台毛利的影响。</p><svg id="chart" viewBox="0 0 600 220" role="img" aria-label="履约率与单台毛利关系"></svg><div id="threshold" class="note"></div><div class="scroll"><table><thead><tr><th>履约率</th><th>月赠成本/台</th><th>毛利/台</th><th>毛利率</th></tr></thead><tbody id="sensitivityRows"></tbody></table></div></section><section class="panel" id="offSensitivity"><h2><span class="section-num">08</span>站外广告成本敏感性分析</h2><p class="muted">固定售价、销量、站内广告及其他成本，仅改变站外广告费率；不预测广告带来的增量销量。</p><div id="offTargets" class="subgrid"></div><p class="note" id="offImpact"></p><svg id="offChart" viewBox="0 0 600 220" role="img" aria-label="站外广告费率与单台毛利关系" style="width:100%;height:auto"></svg><p class="muted">横轴：站外广告费率；纵轴：单台毛利（USD）；圆点为当前费率。</p><div class="scroll"><table><thead><tr><th>站外费率</th><th>综合广告费率</th><th>站外成本/台</th><th>毛利/台</th><th>毛利率</th><th>整批毛利</th></tr></thead><tbody id="offRows"></tbody></table></div></section><section class="panel"><h2><span class="section-num">09</span>核算口径</h2><p>净收入 = 售价 × (1 − 退货率)</p><p>单台站外广告成本 = 售价 × 站外广告费率</p><p>一次性预充成本 = 激活率 × 预充套餐成本</p><p>月赠成本 = 激活率 × 每月赠送GB × 单GB成本 × 履约月数 × 履约率</p><p>贡献毛利 = 净收入 − 佣金 − 站内广告费 − 站外广告费 − 硬件采购 − 头程 − FBA − 一次性预充 − 月赠成本</p><p class="note">退货与激活独立计算。佣金按净收入计算，站内及站外广告均按原始销售收入计算。所有销售设备全额计提采购、头程和FBA费用。假设激活即领取一次性预充，月赠资格覆盖全部激活设备。不计退货残值、退款管理费、仓储、售后、税费及供应商未来涨价。履约成本不折现，不含充值收入；本模型为经营贡献毛利，并非财务报表毛利。</p></section></article></main></div><footer>内部经营测算工具 · 参数仅保存在本机浏览器（如浏览器允许）。公开托管时，任何访问者均可查看页面及默认参数。</footer><div id="pdfReport" aria-hidden="true"></div><script>
+<article id="productResults" hidden><section class="panel"><h2><span class="section-num">02</span>经营结果总览</h2><div class="metrics" id="metrics" aria-live="polite"></div><p class="note">单台以原始销售数量为基数；毛利率以扣除退款后的硬件净收入为分母。</p></section><section class="panel"><h2><span class="section-num">03</span>单台成本结构</h2><div id="bar" class="bar" role="img" aria-label="成本结构"></div><div id="legend" class="legend"></div></section><section class="panel" id="monthlySummary"><h2><span class="section-num">04</span>月赠流量履约</h2><div id="fulfillment" class="subgrid"></div></section><section class="panel"><h2><span class="section-num">05</span>整批设备损益表</h2><div class="scroll"><table><thead><tr><th>项目</th><th>单台 USD</th><th>整批 USD</th></tr></thead><tbody id="pnl"></tbody></table></div></section><section class="panel"><h2><span class="section-num">06</span>经营安全边际</h2><p class="note">目标售价按当前站内外相对费率测算。</p><div id="targets" class="subgrid"></div></section><section class="panel" id="sensitivity"><h2><span class="section-num">07</span>履约率敏感性分析</h2><p class="muted">其他参数保持不变，观察履约率变化对单台毛利的影响。</p><svg id="chart" viewBox="0 0 600 220" role="img" aria-label="履约率与单台毛利关系"></svg><div id="threshold" class="note"></div><div class="scroll"><table><thead><tr><th>履约率</th><th>月赠成本/台</th><th>毛利/台</th><th>毛利率</th></tr></thead><tbody id="sensitivityRows"></tbody></table></div></section><section class="panel" id="offSensitivity"><h2><span class="section-num">08</span>站外广告成本敏感性分析</h2><p class="muted">固定售价、销量、站内广告及其他成本，仅改变站外广告费率；不预测广告带来的增量销量。</p><div id="offTargets" class="subgrid"></div><p class="note" id="offImpact"></p><svg id="offChart" viewBox="0 0 600 220" role="img" aria-label="站外广告费率与单台毛利关系" style="width:100%;height:auto"></svg><p class="muted">横轴：站外广告费率；纵轴：单台毛利（USD）；圆点为当前费率。</p><div class="scroll"><table><thead><tr><th>站外费率</th><th>综合广告费率</th><th>站外成本/台</th><th>毛利/台</th><th>毛利率</th><th>整批毛利</th></tr></thead><tbody id="offRows"></tbody></table></div></section><section class="panel"><h2><span class="section-num">09</span>核算口径</h2><p>净收入 = 售价 × (1 − 退货率)</p><p>单台站内广告成本 = 折后平均售价 × 站内广告相对费率</p><p>单台站外广告成本 = 折后平均售价 × 站外广告费率</p><p>一次性预充成本 = 激活率 × 预充套餐成本</p><p>月赠成本 = 激活率 × 每月赠送GB × 单GB成本 × 履约月数 × 履约率</p><p>贡献毛利 = 净收入 − 佣金 − 站内广告费 − 站外广告费 − 硬件采购 − 头程 − FBA − 一次性预充 − 月赠成本</p><p class="note">退货与激活独立计算。佣金按净收入计算，站内及站外广告可直接输入整批总金额。模型相对费率均按折后营业额（退款前）换算。所有销售设备全额计提采购、头程和FBA费用。假设激活即领取一次性预充，月赠资格覆盖全部激活设备。不计退货残值、退款管理费、仓储、售后、税费及供应商未来涨价。履约成本不折现，不含充值收入；本模型为经营贡献毛利，并非财务报表毛利。</p></section></article></main></div><footer>内部经营测算工具 · 参数仅保存在本机浏览器（如浏览器允许）。公开托管时，任何访问者均可查看页面及默认参数。</footer><div id="pdfReport" aria-hidden="true"></div><script>
 'use strict';
 const DEFAULT={
-  mode:'',p:null,c:30,l:2.3,f:4.75,m:8,a:15,offRate:null,offBudget:null,r:10,
+  mode:'',p:null,c:30,l:2.3,f:4.75,m:8,a:15,onBudget:null,offRate:null,offBudget:null,r:10,
   b:null,t:null,gb:2,gc:1.55,months:24,ful:50,n:100,
 };
-const MAX_OFF_RATE=200;
-const defs=[['n','销售设备数量','台',1,100000,1,'quantity'],['p','硬件平均售价','USD',0,300,.01,'hardware'],['c','硬件采购成本','USD',0,100,.01,'hardware'],['l','头程物流','USD',0,20,.01,'hardware'],['f','FBA发货费','USD',0,30,.01,'hardware'],['m','亚马逊佣金率','%',0,100,.1,'hardware'],['a','站内广告费率','%',0,100,.1,'hardware'],['offRate','站外广告费率（预估）','%',0,MAX_OFF_RATE,.1,'hardware'],['r','退货率','%',0,100,.1,'hardware'],['t','设备激活率','%',0,100,.1,'activation'],['b','一次性预充套餐成本','USD',0,100,.01,'prepaid'],['gb','每月赠送流量','GB',0,100,.1,'monthlyFields'],['gc','单GB采购成本','USD',0,10,.01,'monthlyFields'],['months','履约周期','月',0,120,1,'monthlyFields'],['ful','履约率','%',0,100,.1,'monthlyFields']];
+const MAX_AD_RATE=200;
+const adInputs=[
+  {rateKey:'a',budgetKey:'onBudget',amountId:'onAmount',label:'站内广告'},
+  {rateKey:'offRate',budgetKey:'offBudget',amountId:'offAmount',label:'站外广告'},
+];
+const defs=[['n','销售设备数量','台',1,100000,1,'quantity'],['p','硬件平均售价','USD',0,300,.01,'hardware'],['c','硬件采购成本','USD',0,100,.01,'hardware'],['l','头程物流','USD',0,20,.01,'hardware'],['f','FBA发货费','USD',0,30,.01,'hardware'],['m','亚马逊佣金率','%',0,100,.1,'hardware'],['a','站内广告相对费率','%',0,MAX_AD_RATE,.1,'hardware'],['offRate','站外广告费率（预估）','%',0,MAX_AD_RATE,.1,'hardware'],['r','退货率','%',0,100,.1,'hardware'],['t','设备激活率','%',0,100,.1,'activation'],['b','一次性预充套餐成本','USD',0,100,.01,'prepaid'],['gb','每月赠送流量','GB',0,100,.1,'monthlyFields'],['gc','单GB采购成本','USD',0,10,.01,'monthlyFields'],['months','履约周期','月',0,120,1,'monthlyFields'],['ful','履约率','%',0,100,.1,'monthlyFields']];
 const $=id=>document.getElementById(id);
 const legacyKey='pixlumvue-hardware-v3';
 const productsKey='pixlumvue-hardware-v3-products';
@@ -110,7 +114,10 @@ function restoreParameters(saved) {
     }
   }
   if (['prepaid','monthly','mixed'].includes(saved?.mode)) parameters.mode=saved.mode;
-  if (Number.isFinite(saved?.offBudget) && saved.offBudget>=0) parameters.offBudget=saved.offBudget;
+  for (const {budgetKey} of adInputs) {
+    const budget=saved?.[budgetKey];
+    if (Number.isFinite(budget) && budget>=0) parameters[budgetKey]=budget;
+  }
   return parameters;
 }
 
@@ -131,9 +138,9 @@ let activeProduct=Number.isInteger(savedProducts?.activeProduct) && products[sav
 let state;
 const usd=x=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Math.abs(x)<1e-9?0:x), pct=x=>x===null?'—':x.toFixed(2)+'%', sign=x=>x>=-1e-9?'positive':'negative';
 function calc(s){const {p,c,l,f,m,a,offRate,r,b,t,gb,gc,months,ful,n,mode}=s;const rev=p*(1-r/100),commission=rev*m/100,ads=p*a/100,offAds=p*offRate/100,pre=mode==='monthly'?0:b*t/100,maxMonthly=mode==='prepaid'?0:gb*gc*months*t/100,rec=maxMonthly*ful/100,base=c+l+f+commission+ads+offAds,total=base+pre+rec,profit=rev-total,coeff=(1-r/100)*(1-m/100)-(a+offRate)/100,fixed=c+l+f+pre+rec;return{rev,commission,ads,offAds,pre,maxMonthly,rec,base,total,profit,coeff,fixed,margin:rev>0?profit/rev*100:null};}
-for(const [k,label,unit,min,max,step,group] of defs){const el=document.createElement('div');el.className='field';el.innerHTML=`<label for="${k}">${label}<span class="number"><input id="${k}" type="number" min="${min}" max="${max}" step="${k==='offRate'?'any':step}" inputmode="decimal">${unit}</span></label>${(k==='n')?'':`<input type="range" id="${k}Range" aria-label="${label}滑块" min="${min}" max="${max}" step="${step}">`}`;if(k==='p')el.insertAdjacentHTML('beforeend','<div class="range-labels"><span>$0</span><span>$300</span></div>');$(group).append(el);const num=$(k),range=$(k+'Range');num.addEventListener('input',()=>{if(k==='offRate')state.offBudget=null;state[k]=num.value==='' ? null : normalize(k,num.value);if(range && state[k]!==null)range.value=state[k];render();save();});num.addEventListener('change',()=>{num.value=k==='offRate' ? offRateInputValue(state[k]) : state[k]??'';});if(range){
+for(const [k,label,unit,min,max,step,group] of defs){const ad=adInputs.find(({rateKey})=>rateKey===k);const el=document.createElement('div');el.className='field';el.innerHTML=`<label for="${k}">${label}<span class="number"><input id="${k}" type="number" min="${min}" max="${max}" step="${ad?'any':step}" inputmode="decimal">${unit}</span></label>${(k==='n')?'':`<input type="range" id="${k}Range" aria-label="${label}滑块" min="${min}" max="${max}" step="${step}">`}`;if(k==='p')el.insertAdjacentHTML('beforeend','<div class="range-labels"><span>$0</span><span>$300</span></div>');$(group).append(el);const num=$(k),range=$(k+'Range');num.addEventListener('input',()=>{if(ad)state[ad.budgetKey]=null;state[k]=num.value==='' ? null : normalize(k,num.value);if(range && state[k]!==null)range.value=state[k];render();save();});num.addEventListener('change',()=>{num.value=ad ? adRateInputValue(state[k]) : state[k]??'';});if(range){
   const applyRange=()=>{
-    if (k==='offRate') state.offBudget=null;
+    if (ad) state[ad.budgetKey]=null;
     state[k]=normalize(k,range.value);
     num.value=state[k];
     render();
@@ -148,59 +155,62 @@ for(const [k,label,unit,min,max,step,group] of defs){const el=document.createEle
     if (state[k]===null && ['ArrowLeft','ArrowDown','Home','PageDown'].includes(event.key)) applyRange();
   });
 }}
-$('offRate').closest('.field').insertAdjacentHTML('beforeend',`
-  <div class="off-amount">
-    <label for="offAmount">站外广告总金额
-      <span class="number"><input id="offAmount" type="number" min="0" step=".01" inputmode="decimal" aria-describedby="offAmountNote">USD</span>
-    </label>
-    <p id="offAmountNote" class="note"></p>
-  </div>
-`);
-
-function offRateInputValue(rate) {
+function adRateInputValue(rate) {
   return rate===null ? '' : Number(rate.toFixed(4));
 }
 
-function syncOffAmount(keepInput=false) {
-  const amount=$('offAmount');
+function syncAdAmount({rateKey,budgetKey,amountId},keepInput=false) {
+  const amount=$(amountId);
   const gross=state.p===null || state.n===null ? null : state.p*state.n;
-  const maxBudget=gross>0 ? gross*MAX_OFF_RATE/100 : null;
+  const maxBudget=gross>0 ? gross*MAX_AD_RATE/100 : null;
   amount.max=maxBudget===null ? '' : maxBudget.toFixed(2);
 
+  const inputBudget=state[budgetKey];
   let budget;
-  let note='总金额按售价 × 销量换算，费率上限 '+MAX_OFF_RATE+'%。';
-  if (state.offBudget!==null) {
-    budget=maxBudget===null ? state.offBudget : Math.min(state.offBudget,maxBudget);
-    state.offRate=maxBudget===null ? null : normalize('offRate',budget/gross*100);
-    $('offRate').value=offRateInputValue(state.offRate);
-    if (state.offRate!==null) $('offRateRange').value=state.offRate;
+  let note='按折后营业额（退款前）换算，费率上限 '+MAX_AD_RATE+'%。';
+  if (inputBudget!==null) {
+    budget=maxBudget===null ? inputBudget : Math.min(inputBudget,maxBudget);
+    state[rateKey]=maxBudget===null ? null : normalize(rateKey,budget/gross*100);
+    $(rateKey).value=adRateInputValue(state[rateKey]);
+    if (state[rateKey]!==null) $(rateKey+'Range').value=state[rateKey];
     if (maxBudget===null) {
       note='填写大于 0 的售价和销量后，将按总金额换算费率。';
-    } else if (budget<state.offBudget) {
-      note='输入的 '+usd(state.offBudget)+' 超过 '+MAX_OFF_RATE+'% 上限，当前按 '+usd(budget)+' 计入。';
+    } else if (budget<inputBudget) {
+      note='输入的 '+usd(inputBudget)+' 超过 '+MAX_AD_RATE+'% 上限，当前按 '+usd(budget)+' 计入。';
     }
   } else {
-    budget=gross===null || state.offRate===null ? null : gross*state.offRate/100;
+    budget=gross===null || state[rateKey]===null ? null : gross*state[rateKey]/100;
   }
   if (!keepInput) amount.value=budget===null ? '' : budget.toFixed(2);
-  $('offAmountNote').textContent=note;
+  $(amountId+'Note').textContent=note;
 }
 
-$('offAmount').addEventListener('input',event=>{
-  const value=event.target.valueAsNumber;
-  state.offBudget=Number.isFinite(value) ? Math.max(0,Number(value.toFixed(2))) : null;
-  if (state.offBudget===null) {
-    state.offRate=null;
-    $('offRate').value='';
-  }
-  render(true);
-  save();
-});
-$('offAmount').addEventListener('change',()=>syncOffAmount());
+for (const ad of adInputs) {
+  const {rateKey,budgetKey,amountId,label}=ad;
+  $(rateKey).closest('.field').insertAdjacentHTML('beforeend',`
+    <div class="ad-amount">
+      <label for="${amountId}">${label}总金额
+        <span class="number"><input id="${amountId}" type="number" min="0" step=".01" inputmode="decimal" aria-describedby="${amountId}Note">USD</span>
+      </label>
+      <p id="${amountId}Note" class="note"></p>
+    </div>
+  `);
+  $(amountId).addEventListener('input',event=>{
+    const value=event.target.valueAsNumber;
+    state[budgetKey]=Number.isFinite(value) ? Math.max(0,Number(value.toFixed(2))) : null;
+    if (state[budgetKey]===null) {
+      state[rateKey]=null;
+      $(rateKey).value='';
+    }
+    render(amountId);
+    save();
+  });
+  $(amountId).addEventListener('change',()=>syncAdAmount(ad));
+}
 
 function sync(){
   for (const [key] of defs) {
-    $(key).value=key==='offRate' ? offRateInputValue(state[key]) : state[key]??'';
+    $(key).value=adInputs.some(ad=>ad.rateKey===key) ? adRateInputValue(state[key]) : state[key]??'';
     const range=$(key+'Range');
     if (range && state[key]!==null) range.value=state[key];
   }
@@ -326,12 +336,12 @@ $('reportProduct').addEventListener('input',()=>{
 function rows(s,d){return [['原始销售收入',s.p],['退货退款',-s.p*s.r/100],['净销售收入',d.rev,'total'],['硬件采购',-s.c],['头程物流',-s.l],['FBA发货费',-s.f],['亚马逊佣金',-d.commission],['站内广告费用',-d.ads],['站外广告费用（预估）',-d.offAds],['一次性预充成本',-d.pre],['按月赠送总履约成本',-d.rec],['总成本',-d.total,'total'],['硬件贡献毛利',d.profit,'total']];}
 function metric(label,value,cls=''){return `<div class="metric"><span>${label}</span><strong class="${cls}">${value}</strong></div>`;}
 function sub(label,value){return `<div><span>${label}</span><b>${value}</b></div>`;}
-function offScenarios(s){return [...new Set([0,2,5,8,10,15,20,25,30,40,50,100,150,MAX_OFF_RATE,s.offRate])].sort((a,b)=>a-b).map(rate=>({rate,...calc({...s,offRate:rate})}));}
-function offLimit(s,d,target){if(s.p<=0||d.rev<=0)return '无有效解';const max=(d.profit+d.offAds-d.rev*target/100)/s.p*100;return max< -1e-9?'零投放亦未达标':max>=MAX_OFF_RATE?`${MAX_OFF_RATE}%仍达标`:pct(Math.max(0,max));}
-function renderOff(s,d){$('offTargets').innerHTML=[0,10,15,20].map(x=>sub(x===0?'盈亏平衡最高站外费率':`保持${x}%毛利率的最高站外费率`,offLimit(s,d,x))).join('');$('offImpact').textContent=`站外广告费率每增加1个百分点，单台毛利减少 ${usd(s.p/100)}，整批毛利减少 ${usd(s.p*s.n/100)}。`;$('offRows').innerHTML=offScenarios(s).map(z=>`<tr class="${z.rate===s.offRate?'total':''}"><td>${offRateInputValue(z.rate)}%${z.rate===s.offRate?'（当前）':''}</td><td>${pct(s.a+z.rate)}</td><td>${usd(z.offAds)}</td><td class="${sign(z.profit)}">${usd(z.profit)}</td><td>${pct(z.margin)}</td><td>${usd(z.profit*s.n)}</td></tr>`).join('');const start=calc({...s,offRate:0}).profit,end=calc({...s,offRate:MAX_OFF_RATE}).profit,hi=Math.max(0,start)+1,lo=Math.min(0,end)-1,Y=y=>15+(hi-y)/(hi-lo)*165,X=x=>75+x/MAX_OFF_RATE*505;let svg='';for(let i=0;i<=4;i++){const y=hi-(hi-lo)*i/4;svg+=`<line x1="75" x2="580" y1="${Y(y)}" y2="${Y(y)}" stroke="#e0e7ee"/><text x="68" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="#627487">${usd(y)}</text>`;}for(const x of [0,50,100,150,MAX_OFF_RATE])svg+=`<text x="${X(x)}" y="202" text-anchor="middle" font-size="11" fill="#627487">${x}%</text>`;svg+=`<line x1="75" x2="580" y1="${Y(0)}" y2="${Y(0)}" stroke="#8292a4" stroke-dasharray="4 4"/><path d="M${X(0)} ${Y(start)} L${X(MAX_OFF_RATE)} ${Y(end)}" stroke="#d97859" stroke-width="3" fill="none"/><circle cx="${X(s.offRate)}" cy="${Y(d.profit)}" r="5" fill="${d.profit>=0?'#159987':'#b42332'}"/>`;$('offChart').innerHTML=svg;}
-function render(keepOffAmount=false){
+function offScenarios(s){return [...new Set([0,2,5,8,10,15,20,25,30,40,50,100,150,MAX_AD_RATE,s.offRate])].sort((a,b)=>a-b).map(rate=>({rate,...calc({...s,offRate:rate})}));}
+function offLimit(s,d,target){if(s.p<=0||d.rev<=0)return '无有效解';const max=(d.profit+d.offAds-d.rev*target/100)/s.p*100;return max< -1e-9?'零投放亦未达标':max>=MAX_AD_RATE?`${MAX_AD_RATE}%仍达标`:pct(Math.max(0,max));}
+function renderOff(s,d){$('offTargets').innerHTML=[0,10,15,20].map(x=>sub(x===0?'盈亏平衡最高站外费率':`保持${x}%毛利率的最高站外费率`,offLimit(s,d,x))).join('');$('offImpact').textContent=`站外广告费率每增加1个百分点，单台毛利减少 ${usd(s.p/100)}，整批毛利减少 ${usd(s.p*s.n/100)}。`;$('offRows').innerHTML=offScenarios(s).map(z=>`<tr class="${z.rate===s.offRate?'total':''}"><td>${adRateInputValue(z.rate)}%${z.rate===s.offRate?'（当前）':''}</td><td>${pct(s.a+z.rate)}</td><td>${usd(z.offAds)}</td><td class="${sign(z.profit)}">${usd(z.profit)}</td><td>${pct(z.margin)}</td><td>${usd(z.profit*s.n)}</td></tr>`).join('');const start=calc({...s,offRate:0}).profit,end=calc({...s,offRate:MAX_AD_RATE}).profit,hi=Math.max(0,start)+1,lo=Math.min(0,end)-1,Y=y=>15+(hi-y)/(hi-lo)*165,X=x=>75+x/MAX_AD_RATE*505;let svg='';for(let i=0;i<=4;i++){const y=hi-(hi-lo)*i/4;svg+=`<line x1="75" x2="580" y1="${Y(y)}" y2="${Y(y)}" stroke="#e0e7ee"/><text x="68" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="#627487">${usd(y)}</text>`;}for(const x of [0,50,100,150,MAX_AD_RATE])svg+=`<text x="${X(x)}" y="202" text-anchor="middle" font-size="11" fill="#627487">${x}%</text>`;svg+=`<line x1="75" x2="580" y1="${Y(0)}" y2="${Y(0)}" stroke="#8292a4" stroke-dasharray="4 4"/><path d="M${X(0)} ${Y(start)} L${X(MAX_AD_RATE)} ${Y(end)}" stroke="#d97859" stroke-width="3" fill="none"/><circle cx="${X(s.offRate)}" cy="${Y(d.profit)}" r="5" fill="${d.profit>=0?'#159987':'#b42332'}"/>`;$('offChart').innerHTML=svg;}
+function render(editingAmount){
   const s=state;
-  syncOffAmount(keepOffAmount);
+  for (const ad of adInputs) syncAdAmount(ad,ad.amountId===editingAmount);
   for (const [key,,,min,max] of defs) {
     const range=$(key+'Range');
     if (!range) continue;
@@ -399,12 +409,14 @@ function downloadCsv() {
     ['站外费率','综合广告费率','站外成本/台 USD','毛利/台 USD','毛利率','整批毛利 USD'],
     ...offScenarios(s).map(z=>[pct(z.rate),pct(s.a+z.rate),z.offAds.toFixed(2),z.profit.toFixed(2),pct(z.margin),(z.profit*s.n).toFixed(2)]),
     ...[0,10,15,20].map(x=>[`目标毛利率${x}%对应最高站外费率`,offLimit(s,d,x)]),
-    ['核算口径','不含后续充值、退货残值及其他未列费用；月赠成本为全周期预计成本'],
+    ['核算口径','广告相对费率按折后营业额（退款前）换算；不含后续充值、退货残值及其他未列费用；月赠成本为全周期预计成本'],
     ['产品',protectCsvText(product.name)],
     ['报表产品名称',protectCsvText(product.reportProduct)],
     ['导出时间',now.toLocaleString('zh-CN',{hour12:false,timeZoneName:'short'})],
   ];
-  if (s.offBudget!==null) report.push(['站外广告输入总金额',s.offBudget,'USD']);
+  for (const {budgetKey,label} of adInputs) {
+    if (s[budgetKey]!==null) report.push([label+'输入总金额',s[budgetKey],'USD']);
+  }
   const csv=report.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');
   const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
   const link=document.createElement('a');
@@ -450,7 +462,7 @@ function readCsvProduct(text,fileName) {
   const parameters={...DEFAULT,mode};
   let matched=0;
   for (const [key,label,unit,min,max] of defs) {
-    const entry=parameterRows.get(label);
+    const entry=parameterRows.get(label) ?? (key==='a' ? parameterRows.get('站内广告费率') : undefined);
     if (!entry) continue;
     matched++;
     const raw=entry.value?.trim();
@@ -465,13 +477,14 @@ function readCsvProduct(text,fileName) {
     parameters[key]=normalize(key,value);
   }
   if (!matched) throw new Error('CSV 中没有可识别的经营参数。');
-  const budget=getRow('站外广告输入总金额');
-  if (budget) {
+  for (const {budgetKey,label} of adInputs) {
+    const budget=getRow(label+'输入总金额');
+    if (!budget) continue;
     const value=Number(budget[1]);
     if (!budget[1]?.trim() || budget[2]!=='USD' || !Number.isFinite(value) || value<0) {
-      throw new Error('站外广告输入总金额无效。');
+      throw new Error(label+'输入总金额无效。');
     }
-    parameters.offBudget=value;
+    parameters[budgetKey]=value;
   }
 
   const decode=value=>{
@@ -529,11 +542,11 @@ function buildReport(){
  const s=state,product=escapeHtml($('reportProduct').value.trim()||products[activeProduct].name),date=escapeHtml(new Date().toLocaleString('zh-CN',{hour12:false})),pages=[];
  const table=(head,body,cls='')=>`<table class="${cls}"><thead><tr>${head.map(v=>`<th>${v}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;
  const params=defs.filter(([key])=>appliesToMode(key,s.mode));
- let paramRows='';for(let i=0;i<params.length;i+=2){paramRows+='<tr>'+[params[i],params[i+1]].map(x=>x?`<td>${x[1]}</td><td>${x[0]==='offRate' ? offRateInputValue(s.offRate) : s[x[0]]} ${x[2]}</td>`:'<td></td><td></td>').join('')+'</tr>';}
+ let paramRows='';for(let i=0;i<params.length;i+=2){paramRows+='<tr>'+[params[i],params[i+1]].map(x=>x?`<td>${x[1]}</td><td>${adInputs.some(ad=>ad.rateKey===x[0]) ? adRateInputValue(s[x[0]]) : s[x[0]]} ${x[2]}</td>`:'<td></td><td></td>').join('')+'</tr>';}
  pages.push(['经营概览',`<h2>核心经营指标</h2><div class="metrics">${$('metrics').innerHTML}</div><h2>测算参数</h2>${table(['参数','数值','参数','数值'],paramRows,'report-params')}<p class="note">单台以原始销售数量为基数；毛利率以扣除退款后的净销售收入为分母。所有金额均为美元（USD）。</p>`]);
- pages.push(['成本与损益',`<h2>单台成本结构</h2><div class="bar">${$('bar').innerHTML}</div><div class="legend">${$('legend').innerHTML}</div><h2>整批设备损益表</h2>${table(['项目','单台 USD','整批 USD'],$('pnl').innerHTML)}<h2>盈亏平衡与目标售价</h2><div class="subgrid">${$('targets').innerHTML}</div>`]);
+ pages.push(['成本与损益',`<h2>单台成本结构</h2><div class="bar">${$('bar').innerHTML}</div><div class="legend">${$('legend').innerHTML}</div><h2>整批设备损益表</h2>${table(['项目','单台 USD','整批 USD'],$('pnl').innerHTML)}<h2>盈亏平衡与目标售价</h2><div class="subgrid">${$('targets').innerHTML}</div><p class="note">目标售价按当前站内外相对费率测算。</p>`]);
  if(s.mode!=='prepaid')pages.push(['月赠流量履约分析',`<h2>履约成本</h2><div class="subgrid">${$('fulfillment').innerHTML}</div><h2>履约率敏感性分析</h2><p>${$('threshold').textContent}</p><svg viewBox="0 0 600 215">${$('chart').innerHTML}</svg>${table(['履约率','月赠成本/台','毛利/台','毛利率'],$('sensitivityRows').innerHTML)}<p class="note">固定其他参数，仅改变履约率；成本为全生命周期预计值，不折现。</p>`]);
- pages.push(['站外广告成本敏感性分析',`<h2>广告投放红线</h2><div class="subgrid">${$('offTargets').innerHTML}</div><p class="note">${$('offImpact').textContent}</p><svg viewBox="0 0 600 215">${$('offChart').innerHTML}</svg>${table(['站外费率','综合费率','站外成本/台','毛利/台','毛利率','整批毛利'],$('offRows').innerHTML)}<p class="note">固定售价、销量及其他成本，仅改变站外广告费率；不预测增量销量。</p><h2>核算口径与限制</h2><p class="note">退货与激活独立计算。佣金按净收入计算，站内外广告按原始销售额计算。所有销售设备全额计提采购、头程及FBA费用。假设激活即领取一次性预充，月赠资格覆盖全部激活设备。未计退货残值、退款管理费、仓储、售后、税费及未来涨价；履约成本不折现，不含后续充值收入。本模型为经营贡献毛利，不等同财务报表毛利。</p>`]);
+ pages.push(['站外广告成本敏感性分析',`<h2>广告投放红线</h2><div class="subgrid">${$('offTargets').innerHTML}</div><p class="note">${$('offImpact').textContent}</p><svg viewBox="0 0 600 215">${$('offChart').innerHTML}</svg>${table(['站外费率','综合费率','站外成本/台','毛利/台','毛利率','整批毛利'],$('offRows').innerHTML)}<p class="note">固定售价、销量及其他成本，仅改变站外广告费率；不预测增量销量。</p><h2>核算口径与限制</h2><p class="note">退货与激活独立计算。佣金按净收入计算，广告相对费率用整批广告总额除以折后营业额（退款前）得出。所有销售设备全额计提采购、头程及FBA费用。假设激活即领取一次性预充，月赠资格覆盖全部激活设备。未计退货残值、退款管理费、仓储、售后、税费及未来涨价；履约成本不折现，不含后续充值收入。本模型为经营贡献毛利，不等同财务报表毛利。</p>`]);
  $('pdfReport').innerHTML=pages.map(([title,content],i)=>`<section class="report-page"><div class="report-head"><small>PIXLUMVUE · UNIT ECONOMICS / V3.7</small><h1>${title}</h1><div class="report-meta">产品：${product}　|　模式：${modeNames[s.mode]}　|　${date}</div></div>${content}<div class="report-foot">硬件销售成本测算 · 内部经营参考　｜　第 ${i+1} / ${pages.length} 页</div></section>`).join('');
 }
 $('exportPdf').addEventListener('click',()=>{buildReport();window.print();});window.addEventListener('beforeprint',buildReport);
