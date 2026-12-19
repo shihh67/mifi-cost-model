@@ -10,6 +10,8 @@
 .product-tabs [aria-selected="true"]{background:#eaf1ff;border-color:#9bb8f0;color:#173f7c}
 .product-bar>button{flex:none;white-space:nowrap}
 .product-bar #addProduct{margin-left:auto}
+.csv-import-status{max-width:1418px;margin:9px auto 0;padding:0 24px;color:#526982;font-size:12px;overflow-wrap:anywhere}
+.csv-import-status:empty{margin:0}
 .product-empty{max-width:1370px;margin:20px auto;padding:23px}
 .product-empty h2{margin-bottom:8px}
 .product-empty p{margin:0}
@@ -33,15 +35,18 @@ input[type=range].unset::-moz-range-thumb{background:white;box-shadow:0 0 0 1px 
 .product-dialog .legacy-option{display:flex;align-items:center;gap:7px;margin:12px 0 0;font-weight:400}
 .product-dialog .actions{justify-content:flex-end}
 .product-dialog .actions button{flex:initial}
-@media(max-width:800px){.product-bar{padding:12px 14px 0;gap:6px}.product-empty{margin:14px}.product-bar>button{padding:10px}}
-@page{size:A4 portrait;margin:13mm 14mm}
-@media print{html,body{background:white!important;color:#14243b!important;font-size:10pt;margin:0!important;padding:0!important}body>header,.product-bar,.product-empty,#productPanel,.product-dialog,body>footer{display:none!important}#pdfReport{display:block!important;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}.report-page{break-after:page;page-break-after:always}.report-page:last-child{break-after:auto;page-break-after:auto}.report-head{border-bottom:2px solid #2563eb;padding-bottom:9px;margin-bottom:15px}.report-head small{color:#2563eb;font-weight:700;letter-spacing:1px}.report-head h1{font-size:21pt;margin:6px 0;color:#14243b}.report-meta{font-size:9pt;color:#52657b;overflow-wrap:anywhere}.report-page h2{font-size:13pt;margin:16px 0 8px;color:#1b3970}.report-page table{width:100%;border-collapse:collapse;font-size:9pt}.report-page th,.report-page td{padding:5px 7px;white-space:normal;border-bottom:1px solid #dce4ed}.report-page th{background:#edf3fa;color:#40536b}.report-page tr{break-inside:avoid}.report-page .metrics{grid-template-columns:repeat(2,1fr);gap:7px}.report-page .metric{padding:9px;background:#f3f7fc;border-radius:5px}.report-page .metric strong{font-size:17pt;margin-top:3px}.report-page .subgrid div{padding:8px}.report-page .subgrid b{font-size:12pt}.report-page svg{width:100%;height:48mm}.report-page .note{font-size:8.5pt;line-height:1.5}.report-page .legend{gap:0}.report-page .legend div{padding:3px 0}.report-page .metric,.report-page .metric:nth-child(-n+2){min-height:0;padding:9px;grid-column:auto}.report-page .metric:nth-child(-n+2) strong{font-size:17pt}.report-page .subgrid{gap:6px}.report-page h2{margin:10px 0 6px}.report-page th,.report-page td{padding:4px 6px}.report-page .report-foot{margin-top:8px}.report-page svg{height:40mm}.report-page:last-child svg{height:34mm}.report-page:last-child :is(th,td){padding-block:3px}.report-page .bar{height:13px;margin:8px 0}.report-foot{border-top:1px solid #dce4ed;margin-top:14px;padding-top:7px;color:#627487;font-size:8pt}.report-page .positive{color:#087f79!important}.report-page .negative{color:#b42332!important}.report-page .total{background:#edf3fa!important}.report-page .report-params td:nth-child(2),.report-page .report-params td:nth-child(4){text-align:right}.report-page .report-params td:nth-child(3){text-align:left}.report-page .report-params td{width:25%}.report-page .report-params th:nth-child(3){text-align:left}}
+@media(max-width:800px){.product-bar{padding:12px 14px 0;gap:6px;flex-wrap:wrap}.product-tabs{flex-basis:100%}.product-empty{margin:14px}.product-bar>button{padding:9px 8px}.csv-import-status{padding:0 14px}}
+@page{size:A4 portrait;margin:13mm 20mm}
+@media print{html,body{background:white!important;color:#14243b!important;font-size:10pt;margin:0!important;padding:0!important}body>header,.product-bar,.csv-import-status,.product-empty,#productPanel,.product-dialog,body>footer{display:none!important}#pdfReport{display:block!important;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}.report-page{break-after:page;page-break-after:always}.report-page:last-child{break-after:auto;page-break-after:auto}.report-head{border-bottom:2px solid #2563eb;padding-bottom:9px;margin-bottom:15px}.report-head small{color:#2563eb;font-weight:700;letter-spacing:1px}.report-head h1{font-size:21pt;margin:6px 0;color:#14243b}.report-meta{font-size:9pt;color:#52657b;overflow-wrap:anywhere}.report-page h2{font-size:13pt;margin:16px 0 8px;color:#1b3970}.report-page table{width:100%;border-collapse:collapse;font-size:9pt}.report-page th,.report-page td{padding:5px 7px;white-space:normal;border-bottom:1px solid #dce4ed}.report-page th{background:#edf3fa;color:#40536b}.report-page tr{break-inside:avoid}.report-page .metrics{grid-template-columns:repeat(2,1fr);gap:7px}.report-page .metric{padding:9px;background:#f3f7fc;border-radius:5px}.report-page .metric strong{font-size:17pt;margin-top:3px}.report-page .subgrid div{padding:8px}.report-page .subgrid b{font-size:12pt}.report-page svg{width:100%;height:48mm}.report-page .note{font-size:8.5pt;line-height:1.5}.report-page .legend{gap:0}.report-page .legend div{padding:3px 0}.report-page .metric,.report-page .metric:nth-child(-n+2){min-height:0;padding:9px;grid-column:auto}.report-page .metric:nth-child(-n+2) strong{font-size:17pt}.report-page .subgrid{gap:6px}.report-page h2{margin:10px 0 6px}.report-page th,.report-page td{padding:4px 6px}.report-page .report-foot{margin-top:8px}.report-page svg{height:40mm}.report-page:last-child svg{height:34mm}.report-page:last-child :is(th,td){padding-block:3px}.report-page .bar{height:13px;margin:8px 0}.report-foot{border-top:1px solid #dce4ed;margin-top:14px;padding-top:7px;color:#627487;font-size:8pt}.report-page .positive{color:#087f79!important}.report-page .negative{color:#b42332!important}.report-page .total{background:#edf3fa!important}.report-page .report-params td:nth-child(2),.report-page .report-params td:nth-child(4){text-align:right}.report-page .report-params td:nth-child(3){text-align:left}.report-page .report-params td{width:25%}.report-page .report-params th:nth-child(3){text-align:left}}
 </style></head><body><header><div class="eyebrow">PIXLUMVUE · UNIT ECONOMICS</div><h1>硬件销售成本模型 <small style="color:#9bd7d0">V3.7</small></h1><p>全生命周期贡献毛利测算 · USD 美元 · 不含后续充值收入</p><div class="header-meta"><span><i></i> 实时测算</span><span>本地保存 · 无需联网</span><span>全周期成本口径</span></div></header>
 <div class="product-bar">
   <div id="productTabs" class="product-tabs" role="tablist" aria-label="产品成本分析" hidden></div>
+  <button id="importCsv" type="button">导入 CSV</button>
+  <input id="importCsvFile" type="file" accept=".csv,text/csv" hidden>
   <button id="deleteProduct" class="product-danger" type="button" aria-haspopup="dialog" hidden>删除当前产品</button>
   <button id="addProduct" class="primary" type="button" aria-haspopup="dialog">＋ 新建产品</button>
 </div>
+<p id="csvImportStatus" class="csv-import-status" role="status"></p>
 <dialog id="productDialog" class="product-dialog" aria-labelledby="productDialogTitle">
   <form id="productForm">
     <h2 id="productDialogTitle">新建产品</h2>
@@ -68,7 +73,7 @@ input[type=range].unset::-moz-range-thumb{background:white;box-shadow:0 0 0 1px 
 </dialog>
 <section id="emptyProducts" class="panel product-empty">
   <h2>还没有产品</h2>
-  <p id="emptyProductsHint" class="muted">点击「新建产品」开始成本分析。</p>
+  <p id="emptyProductsHint" class="muted">点击「新建产品」开始成本分析，或导入之前导出的 CSV。</p>
   <p id="emptyProductsStatus" class="status" role="status"></p>
 </section>
 <div id="productPanel" role="tabpanel" hidden><main><aside><section class="panel"><h2><span class="section-num">01</span>经营参数</h2><div id="quantity"></div><label for="mode">产品销售模式</label><select id="mode"><option value="">请选择销售模式</option><option value="prepaid">一次性预充</option><option value="monthly">按月赠送</option><option value="mixed">一次性预充 + 按月赠送</option></select><h3>硬件及渠道成本</h3><div id="hardware"></div><p class="note">站内与站外广告均按原始销售额计算，费率独立设置。</p><h3>激活与预充</h3><div id="activation"></div><div id="prepaid"></div><div id="monthly"><h3>按月赠送流量</h3><div id="monthlyFields"></div><p class="note">履约率指已激活设备的实际付费采购流量 / 承诺赠送流量；按发放结算时，使用付费发放量，而非实际消耗量。</p></div><div class="report-name"><label for="reportProduct">报表产品名称（选填）</label><input id="reportProduct" type="text" maxlength="80" placeholder="例如 TD20 / T8"></div><div class="actions"><button id="reset">恢复默认</button><button id="export" class="primary" disabled>导出 CSV</button><button id="exportPdf" class="primary" type="button" disabled>导出 PDF 报表</button></div><p id="status" class="status" aria-live="polite">当前产品的参数自动保存在本浏览器。旧版站外固定金额不自动转换，请重新设置费率。</p></section></aside>
@@ -363,9 +368,150 @@ $('mode').addEventListener('change',()=>{state.mode=$('mode').value;render();sav
   sync();
   render();
   save('当前产品已恢复默认参数。');
-});$('export').addEventListener('click',()=>{const d=calc(state),productName=products[activeProduct].name;
-const csvProductName=/^[=+@－＝＋＠−-]/u.test(productName) ? "'"+productName : productName;
-const csv=[['硬件销售成本模型 V3.7'],['模式',({prepaid:'一次性预充',monthly:'按月赠送',mixed:'混合赠送'})[state.mode]],['参数','数值','单位'],...defs.map(([k,label,unit])=>[label,state[k],unit]),[],['损益项目','单台USD','整批USD'],...rows(state,d).map(([name,v])=>[name,v.toFixed(2),(v*state.n).toFixed(2)]),['贡献毛利率',pct(d.margin)],[],['站外广告成本敏感性分析'],['站外费率','综合广告费率','站外成本/台 USD','毛利/台 USD','毛利率','整批毛利 USD'],...offScenarios(state).map(z=>[pct(z.rate),pct(state.a+z.rate),z.offAds.toFixed(2),z.profit.toFixed(2),pct(z.margin),(z.profit*state.n).toFixed(2)]),... [0,10,15,20].map(x=>[`目标毛利率${x}%对应最高站外费率`,offLimit(state,d,x)]),['核算口径','不含后续充值、退货残值及其他未列费用；月赠成本为全周期预计成本'],['产品',csvProductName]].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='hardware-cost-model.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+});
+
+const csvModeNames={prepaid:'一次性预充',monthly:'按月赠送',mixed:'混合赠送'};
+const csvTextPrefix=/^[=+@－＝＋＠−'-]/u;
+function protectCsvText(value) {
+  return csvTextPrefix.test(value.trimStart()) ? "'"+value : value;
+}
+
+function downloadCsv() {
+  const s=state;
+  const d=calc(s);
+  const product=products[activeProduct];
+  const now=new Date();
+  const day=[now.getFullYear(),now.getMonth()+1,now.getDate()];
+  const time=[now.getHours(),now.getMinutes(),now.getSeconds()];
+  const pad=value=>String(value).padStart(2,'0');
+  const timestamp=day.map(pad).join('-')+'_'+time.map(pad).join('-');
+  const report=[
+    ['硬件销售成本模型 V3.7'],
+    ['模式',csvModeNames[s.mode]],
+    ['参数','数值','单位'],
+    ...defs.map(([key,label,unit])=>[label,s[key]??'',unit]),
+    [],
+    ['损益项目','单台USD','整批USD'],
+    ...rows(s,d).map(([name,value])=>[name,value.toFixed(2),(value*s.n).toFixed(2)]),
+    ['贡献毛利率',pct(d.margin)],
+    [],
+    ['站外广告成本敏感性分析'],
+    ['站外费率','综合广告费率','站外成本/台 USD','毛利/台 USD','毛利率','整批毛利 USD'],
+    ...offScenarios(s).map(z=>[pct(z.rate),pct(s.a+z.rate),z.offAds.toFixed(2),z.profit.toFixed(2),pct(z.margin),(z.profit*s.n).toFixed(2)]),
+    ...[0,10,15,20].map(x=>[`目标毛利率${x}%对应最高站外费率`,offLimit(s,d,x)]),
+    ['核算口径','不含后续充值、退货残值及其他未列费用；月赠成本为全周期预计成本'],
+    ['产品',protectCsvText(product.name)],
+    ['报表产品名称',protectCsvText(product.reportProduct)],
+    ['导出时间',now.toLocaleString('zh-CN',{hour12:false,timeZoneName:'short'})],
+  ];
+  if (s.offBudget!==null) report.push(['站外广告输入总金额',s.offBudget,'USD']);
+  const csv=report.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=`hardware-cost-model_${timestamp}.csv`;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function parseCsv(text) {
+  const source=text.replace(/^\ufeff/,'');
+  const field=/("(?:[^"]|"")*"|[^",\r\n]*)(,|\r\n|\r|\n|$)/gy;
+  const records=[];
+  let row=[];
+  let offset=0;
+  while (offset<source.length) {
+    const match=field.exec(source);
+    if (!match || field.lastIndex<=offset) throw new Error('CSV 的引号或分隔符格式无效。');
+    const [,value,separator]=match;
+    row.push(value.startsWith('"') ? value.slice(1,-1).replaceAll('""','"') : value);
+    offset=field.lastIndex;
+    if (separator!==',') {
+      records.push(row);
+      row=[];
+    }
+  }
+  if (row.length) records.push([...row,'']);
+  return records;
+}
+
+function readCsvProduct(text,fileName) {
+  const records=parseCsv(text);
+  if (!records[0]?.[0].startsWith('硬件销售成本模型')) {
+    throw new Error('请选择从硬件销售成本模型导出的 CSV。');
+  }
+  const getRow=label=>records.find(row=>row[0]===label);
+  const modeLabel=getRow('模式')?.[1];
+  const mode=Object.keys(csvModeNames).find(key=>csvModeNames[key]===modeLabel);
+  const header=records.findIndex(([label,value,unit])=>label==='参数' && value==='数值' && unit==='单位');
+  if (!mode || header<0) throw new Error('CSV 缺少有效的销售模式或参数表。');
+  const end=records.findIndex((row,index)=>index>header && (!row[0] || row[0]==='损益项目'));
+  const parameterRows=new Map(records.slice(header+1,end<0 ? records.length : end).map(([label,value,unit])=>[label,{value,unit}]));
+  const parameters={...DEFAULT,mode};
+  let matched=0;
+  for (const [key,label,unit,min,max] of defs) {
+    const entry=parameterRows.get(label);
+    if (!entry) continue;
+    matched++;
+    const raw=entry.value?.trim();
+    if (raw==='' || raw==='null') {
+      parameters[key]=null;
+      continue;
+    }
+    const value=Number(raw);
+    if (entry.unit!==unit || !Number.isFinite(value) || value<min || value>max) {
+      throw new Error(label+' 的数值或单位无效。');
+    }
+    parameters[key]=normalize(key,value);
+  }
+  if (!matched) throw new Error('CSV 中没有可识别的经营参数。');
+  const budget=getRow('站外广告输入总金额');
+  if (budget) {
+    const value=Number(budget[1]);
+    if (!budget[1]?.trim() || budget[2]!=='USD' || !Number.isFinite(value) || value<0) {
+      throw new Error('站外广告输入总金额无效。');
+    }
+    parameters.offBudget=value;
+  }
+
+  const decode=value=>{
+    if (value?.startsWith("'") && csvTextPrefix.test(value.slice(1).trimStart())) return value.slice(1);
+    return value??'';
+  };
+  const baseName=(decode(getRow('产品')?.[1]).trim() || fileName.replace(/\.csv$/i,'').trim() || '导入产品').slice(0,80);
+  let name=baseName;
+  const existingNames=new Set(products.map(product=>product.name.toLowerCase()));
+  for (let index=2;existingNames.has(name.toLowerCase());index++) {
+    const suffix=`（${index}）`;
+    name=baseName.slice(0,80-suffix.length)+suffix;
+  }
+  const reportProduct=decode(getRow('报表产品名称')?.[1]).slice(0,80);
+  return {name,parameters,reportProduct};
+}
+
+$('export').addEventListener('click',downloadCsv);
+$('importCsv').addEventListener('click',()=>$('importCsvFile').click());
+$('importCsvFile').addEventListener('change',async event=>{
+  const file=event.target.files[0];
+  if (!file) return;
+  $('csvImportStatus').textContent='';
+  $('importCsv').disabled=true;
+  try {
+    const product=readCsvProduct(await file.text(),file.name);
+    products.push(product);
+    legacyParameters=null;
+    renderProductTabs();
+    selectProduct(products.length-1,true);
+    $('csvImportStatus').textContent='已导入「'+product.name+'」。';
+  } catch (error) {
+    $('csvImportStatus').textContent='导入失败。'+error.message;
+  } finally {
+    event.target.value='';
+    $('importCsv').disabled=false;
+    if (!$('productTabs').contains(document.activeElement)) $('importCsv').focus();
+  }
+});
+
 renderProductTabs();
 selectProduct(activeProduct);
 
